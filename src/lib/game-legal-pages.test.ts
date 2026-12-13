@@ -9,14 +9,19 @@ describe("game files Google Play and AdMob rely on", () => {
     );
   });
 
-  it.each(["privacy", "terms"])("serves the Madderfield %s page without .html", async (page) => {
+  it.each([
+    ["madderfield", "com.madderfield.game", "privacy"],
+    ["madderfield", "com.madderfield.game", "terms"],
+    ["nimbus-valley", "com.nimbusvalley.game", "privacy"],
+    ["nimbus-valley", "com.nimbusvalley.game", "terms"],
+  ])("serves /%s (%s) %s page without .html", async (game, packageName, page) => {
     expect(await nextConfig.rewrites?.()).toContainEqual({
-      source: `/madderfield/${page}`,
-      destination: `/madderfield/${page}.html`,
+      source: `/${game}/${page}`,
+      destination: `/${game}/${page}.html`,
     });
-    const html = readFileSync(`public/madderfield/${page}.html`, "utf8");
+    const html = readFileSync(`public/${game}/${page}.html`, "utf8");
     expect(html).toContain("NurvexThink");
-    expect(html).toContain("com.madderfield.game");
+    expect(html).toContain(packageName);
     expect(html).toContain("mailto:nurvexthink@gmail.com");
   });
 });
