@@ -19,6 +19,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/order",
     "/madderfield/privacy",
     "/madderfield/terms",
+    "/nimbus-valley/privacy",
+    "/nimbus-valley/terms",
   ].map((path) => ({ url: `${BASE}${path}`, lastModified: new Date() }));
 
   return [
