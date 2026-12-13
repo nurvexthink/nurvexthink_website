@@ -16,6 +16,11 @@ const SECURITY_HEADERS = [
   },
 ];
 
+// Legal pages of our published games: static files in public/<game>/, served
+// without ".html". Google Play and the games link to these URLs, so never rename
+// or remove one while its game is on the store. New game: add files + name here.
+const GAMES_WITH_LEGAL_PAGES = ["madderfield"];
+
 const nextConfig: NextConfig = {
   // Don't advertise the framework.
   poweredByHeader: false,
@@ -32,6 +37,14 @@ const nextConfig: NextConfig = {
         pathname: "/storage/v1/object/public/**",
       },
     ],
+  },
+  async rewrites() {
+    return GAMES_WITH_LEGAL_PAGES.flatMap((game) =>
+      ["privacy", "terms"].map((page) => ({
+        source: `/${game}/${page}`,
+        destination: `/${game}/${page}.html`,
+      })),
+    );
   },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
