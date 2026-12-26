@@ -19,7 +19,7 @@ const SECURITY_HEADERS = [
 // Legal pages of our published games: static files in public/<game>/, served
 // without ".html". Google Play and the games link to these URLs, so never rename
 // or remove one while its game is on the store. New game: add files + name here.
-const GAMES_WITH_LEGAL_PAGES = ["madderfield", "nimbus-valley", "emberbay", "sugar-slope"];
+const GAMES_WITH_LEGAL_PAGES = ["madderfield", "nimbus-valley", "emberbay", "sugar-slope", "rainrook-chess"];
 
 const nextConfig: NextConfig = {
   // Don't advertise the framework.
